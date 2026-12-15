@@ -39,6 +39,9 @@
   button, .btn { width: 100%; height: 56px; border: 0; border-radius: 999px; background: var(--ink); color: #000; font-size: 17px; font-weight: 700; font-family: inherit; cursor: pointer; }
   button:disabled { opacity: 0.6; }
   .btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  .soon .btn { margin-bottom: 8px; }
+  .or { color: var(--muted); font-size: 14px; margin: 22px 0 12px; }
+  #go { background: transparent; color: var(--ink); border: 1px solid rgba(245, 241, 234, 0.35); }
   .fine { color: #77726B; font-size: 13px; margin: 12px 0 0; }
   .fine a { color: inherit; }
   .err { color: #F08DA4; font-size: 14px; margin: 10px 0 0; }
@@ -63,7 +66,9 @@
 
   <div class="cta">
     <div class="soon">
-      <div class="tag">Coming soon to iPhone</div>
+      <a class="btn" id="web" href="app/">Try it free in your browser</a>
+      <p class="fine">No download, no card.</p>
+      <p class="or">iPhone app coming soon. Get an email when it's out:</p>
       <form id="join" novalidate>
         <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="your email" aria-label="Your email">
         <button id="go" type="submit">Notify me</button>
@@ -144,6 +149,7 @@
   }
 
   document.getElementById('store').addEventListener('click', function () { log('store_tap', true); });
+  document.getElementById('web').addEventListener('click', function () { log('web_tap', true); });
 
   var form = document.getElementById('join'), input = document.getElementById('email'), btn = document.getElementById('go'), err = document.getElementById('err');
   var EMAIL = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
