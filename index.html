@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bubs · know what to text back</title>
+<meta name="description" content="Screenshot the chat or their profile. bubs writes replies that sound like you, not a robot.">
+<meta name="theme-color" content="#050505">
+<meta name="apple-itunes-app" content="app-id=6845184019">
+<meta property="og:title" content="bubs · know what to text back">
+<meta property="og:description" content="Screenshot the chat or their profile. bubs writes replies that sound like you, not a robot.">
+<meta property="og:image" content="https://oxila12.github.io/bubs/img/icon-512.png">
+<meta property="og:url" content="https://oxila12.github.io/bubs/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+  :root { --bg: #050505; --ink: #F5F1EA; --muted: #A39E96; --gold: #F4D6A8; --line: #262626; --field: #121212; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: radial-gradient(ellipse 90% 45% at 50% -8%, rgba(244, 214, 168, 0.13), transparent 70%) no-repeat, var(--bg); min-height: 100vh; }
+  main { max-width: 520px; margin: 0 auto; padding: calc(36px + env(safe-area-inset-top)) 22px 28px; text-align: center; }
+  .logo { display: inline-block; font-weight: 900; font-size: 44px; letter-spacing: -2.5px; line-height: 1; background: linear-gradient(90deg, #F4D6A8, #F08DA4, #C2456B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: 40px; line-height: 1.05; letter-spacing: -1.2px; font-weight: 800; margin: 26px 0 0; }
+  h1 span { color: var(--gold); }
+  .sub { color: var(--muted); font-size: 17px; line-height: 1.45; margin: 14px auto 0; max-width: 360px; }
+
+  .cta { min-height: 196px; margin-top: 30px; }
+  .soon, .live, .done { display: none; }
+  .is-soon .soon, .is-live .live { display: block; }
+  .is-soon.joined .soon form, .is-soon.joined .soon .fine { display: none; }
+  .is-soon.joined .done { display: block; }
+
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.2px; color: var(--gold); border: 1px solid rgba(244, 214, 168, 0.35); border-radius: 999px; padding: 6px 12px; margin-bottom: 16px; }
+  form { display: flex; flex-direction: column; gap: 10px; }
+  input { width: 100%; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--field); color: var(--ink); font-size: 17px; padding: 0 18px; outline: none; font-family: inherit; }
+  input::placeholder { color: #6F6A63; }
+  input:focus { border-color: rgba(244, 214, 168, 0.6); }
+  button, .btn { width: 100%; height: 56px; border: 0; border-radius: 999px; background: var(--ink); color: #000; font-size: 17px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  button:disabled { opacity: 0.6; }
+  .btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  .fine { color: #77726B; font-size: 13px; margin: 12px 0 0; }
+  .fine a { color: inherit; }
+  .err { color: #F08DA4; font-size: 14px; margin: 10px 0 0; min-height: 18px; }
+  .done p { margin: 0; }
+  .done .big { font-size: 20px; font-weight: 700; }
+  .done .small { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+  .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 22px 10px; margin: 26px -22px 0; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots img { flex: 0 0 auto; width: min(62vw, 230px); aspect-ratio: 600 / 1304; border-radius: 22px; border: 1px solid #1E1E1E; scroll-snap-align: center; background: #0E0E0E; }
+
+  footer { margin-top: 30px; color: #5E5A54; font-size: 13px; }
+  footer a { color: #8A857E; text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">bubs</div>
+  <h1>Know what to <span>text back</span></h1>
+  <p class="sub">Screenshot the chat or their profile. bubs writes replies that sound like you, not a robot.</p>
+
+  <div class="cta">
+    <div class="soon">
+      <div class="tag">Coming soon to iPhone</div>
+      <form id="join" novalidate>
+        <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="your email" aria-label="Your email">
+        <button id="go" type="submit">Notify me</button>
+      </form>
+      <p class="err" id="err" role="alert"></p>
+      <p class="fine">One email the day bubs drops. No spam. <a href="https://oxila12.github.io/bubs-legal/privacy.html#website">Privacy</a></p>
+      <div class="done">
+        <p class="big">You're on the list.</p>
+        <p class="small">We'll email you the day bubs drops.</p>
+      </div>
+    </div>
+    <div class="live">
+      <a class="btn" id="store" href="https://apps.apple.com/app/id6845184019">Get bubs on the App Store</a>
+      <p class="fine">iPhone · 18+</p>
+    </div>
+  </div>
+
+  <div class="shots">
+    <img src="img/01-reply.jpg" alt="Replies that sound like you">
+    <img src="img/02-modes.jpg" alt="Flirty, genuine or bold replies" loading="lazy">
+    <img src="img/03-analyze.jpg" alt="See how the chat is going" loading="lazy">
+    <img src="img/04-home.jpg" alt="Works with any chat" loading="lazy">
+    <img src="img/05-openers.jpg" alt="Openers" loading="lazy">
+  </div>
+
+  <footer>
+    <a href="https://oxila12.github.io/bubs-legal/">Support</a>
+    <a href="https://oxila12.github.io/bubs-legal/privacy.html">Privacy</a>
+  </footer>
+</main>
+<script>
+(function () {
+  // Avant la sortie : liste d'attente. Dès que bubs est sur l'App Store (US ou UK), la page affiche le bouton App Store.
+  // FORCE_LIVE = true force le bouton, sans attendre la vérification.
+  var FORCE_LIVE = false;
+  var APP = '6845184019';
+  var SB = 'https://pxnlmjsyelpmnzdafwap.supabase.co/rest/v1';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4bmxtanN5ZWxwbW56ZGFmd2FwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDk4MjQsImV4cCI6MjExMjQyNTgyNH0.Y4vrIYuwdXojIv96p9snRnDP8bzpHpYI83mSlvbVh9k';
+
+  var q = new URLSearchParams(location.search);
+  var src = (q.get('from') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || null;
+  var ref = null;
+  try { if (document.referrer) { var h = new URL(document.referrer).hostname; if (h && h !== location.hostname) ref = h.slice(0, 80); } } catch (e) {}
+  var lang = (navigator.language || '').slice(0, 16) || null;
+  var tz = null;
+  try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').slice(0, 40) || null; } catch (e) {}
+  var live = false;
+
+  function post(path, body, keep, minimal) {
+    var headers = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+    if (minimal) headers.Prefer = 'return=minimal';
+    return fetch(SB + path, { method: 'POST', keepalive: !!keep, headers: headers, body: JSON.stringify(body) });
+  }
+  function log(kind, keep) {
+    try { post('/site_events', { kind: kind, src: src, ref: ref, live: live, lang: lang, tz: tz }, keep, true).catch(function () {}); } catch (e) {}
+  }
+
+  var shown = false;
+  function show(isLive) {
+    if (shown) return;
+    shown = true;
+    live = isLive;
+    document.body.classList.add(isLive ? 'is-live' : 'is-soon');
+    log('view');
+  }
+  function lookup(country) {
+    return fetch('https://itunes.apple.com/lookup?id=' + APP + '&country=' + country)
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!(j && j.resultCount > 0)) throw new Error('not live'); });
+  }
+  if (FORCE_LIVE) show(true);
+  else {
+    var left = 2;
+    ['us', 'gb'].forEach(function (c) {
+      lookup(c).then(function () { show(true); }, function () { if (--left === 0) show(false); });
+    });
+    setTimeout(function () { show(false); }, 1800);
+  }
+
+  document.getElementById('store').addEventListener('click', function () { log('store_tap', true); });
+
+  var form = document.getElementById('join'), input = document.getElementById('email'), btn = document.getElementById('go'), err = document.getElementById('err');
+  var EMAIL = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    err.textContent = '';
+    if (!EMAIL.test(v)) { err.textContent = "That email doesn't look right."; return; }
+    btn.disabled = true;
+    btn.textContent = 'Adding you…';
+    post('/rpc/join_waitlist', { p_email: v, p_src: src, p_lang: lang, p_tz: tz })
+      .then(function (r) { return r.json(); })
+      .then(function (ok) {
+        if (ok === true) { document.body.classList.add('joined'); input.blur(); }
+        else err.textContent = "That email doesn't look right.";
+      })
+      .catch(function () { err.textContent = 'Something went wrong. Try again.'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Notify me'; });
+  });
+})();
+</script>
+</body>
+</html>
